@@ -1,0 +1,20 @@
+{
+  "assignmentNumber": 147,
+  "project": "Event-Booking",
+  "namespace": "scm-147",
+  "resources": [
+    {
+      "id": "147-R1",
+      "initialCapacity": 167
+    },
+    {
+      "id": "147-R2",
+      "initialCapacity": 172
+    },
+    {
+      "id": "147-R3",
+      "initialCapacity": 177
+    }
+  ],
+  "maxSeatsPerBooking": 3
+}
