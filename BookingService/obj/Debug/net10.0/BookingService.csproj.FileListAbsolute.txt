@@ -31,3 +31,9 @@ C:\Users\power\Desktop\Event_Booking\BookingService\obj\Debug\net10.0\refint\Boo
 C:\Users\power\Desktop\Event_Booking\BookingService\obj\Debug\net10.0\BookingService.pdb
 C:\Users\power\Desktop\Event_Booking\BookingService\obj\Debug\net10.0\BookingService.genruntimeconfig.cache
 C:\Users\power\Desktop\Event_Booking\BookingService\obj\Debug\net10.0\ref\BookingService.dll
+C:\Users\power\Desktop\Event_Booking\BookingService\bin\Debug\net10.0\Google.Protobuf.dll
+C:\Users\power\Desktop\Event_Booking\BookingService\bin\Debug\net10.0\Grpc.Core.Api.dll
+C:\Users\power\Desktop\Event_Booking\BookingService\bin\Debug\net10.0\Grpc.Net.Client.dll
+C:\Users\power\Desktop\Event_Booking\BookingService\bin\Debug\net10.0\Grpc.Net.ClientFactory.dll
+C:\Users\power\Desktop\Event_Booking\BookingService\bin\Debug\net10.0\Grpc.Net.Common.dll
+C:\Users\power\Desktop\Event_Booking\BookingService\obj\Debug\net10.0\BookingService.sourcelink.json
