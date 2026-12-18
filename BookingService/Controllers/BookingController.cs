@@ -43,14 +43,7 @@ public class BookingsController : ControllerBase
     [HttpPost]
     public async Task<IActionResult> Create(Booking booking)
    {
-        if (booking.Seats < 1 || booking.Seats > 3)
-            return BadRequest("Seats must be between 1 and 3.");
-
-        if (string.IsNullOrWhiteSpace(booking.ResourceId))
-            return BadRequest("ResourceId is required.");
-
-        booking.Id = Guid.NewGuid();
-
+       booking.Id = Guid.NewGuid();
        try
        {
             var response = await _capacityClient.ReserveAsync(
@@ -87,9 +80,6 @@ public class BookingsController : ControllerBase
 
         if (existing is null)
             return NotFound();
-
-        if (updatedBooking.Seats < 1 || updatedBooking.Seats > 3)
-            return BadRequest("Seats must be between 1 and 3.");
 
         if (updatedBooking.ResourceId != existing.ResourceId)
             return BadRequest("Changing ResourceId is not supported.");

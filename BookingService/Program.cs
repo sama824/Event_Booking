@@ -1,5 +1,4 @@
 using BookingService.Repositories;
-using Grpc.Net.Client;
 using TicketCapacityService;
 
 var builder = WebApplication.CreateBuilder(args);
