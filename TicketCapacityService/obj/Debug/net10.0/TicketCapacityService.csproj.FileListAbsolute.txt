@@ -35,3 +35,4 @@ C:\Users\power\Desktop\Event_Booking\TicketCapacityService\obj\Debug\net10.0\ref
 C:\Users\power\Desktop\Event_Booking\TicketCapacityService\obj\Debug\net10.0\TicketCapacityService.pdb
 C:\Users\power\Desktop\Event_Booking\TicketCapacityService\obj\Debug\net10.0\TicketCapacityService.genruntimeconfig.cache
 C:\Users\power\Desktop\Event_Booking\TicketCapacityService\obj\Debug\net10.0\ref\TicketCapacityService.dll
+C:\Users\power\Desktop\Event_Booking\TicketCapacityService\obj\Debug\net10.0\TicketCapacityService.sourcelink.json

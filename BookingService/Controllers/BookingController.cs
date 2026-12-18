@@ -1,9 +1,9 @@
 using Microsoft.AspNetCore.Mvc;
 using BookingService.Models;
 using BookingService.Repositories;
-using TicketCapacityService;    
+using BookingService.WebSockets;
+using TicketCapacityService;
 using Grpc.Core;
-
 
 namespace BookingService.Controllers;
 
@@ -15,8 +15,8 @@ public class BookingsController : ControllerBase
     private readonly TicketCapacity.TicketCapacityClient _capacityClient;
 
     public BookingsController(
-    BookingRepository repository,
-    TicketCapacity.TicketCapacityClient capacityClient)
+        BookingRepository repository,
+        TicketCapacity.TicketCapacityClient capacityClient)
     {
         _repository = repository;
         _capacityClient = capacityClient;
@@ -39,13 +39,13 @@ public class BookingsController : ControllerBase
         return Ok(_repository.GetAll());
     }
 
-
     [HttpPost]
     public async Task<IActionResult> Create(Booking booking)
-   {
-       booking.Id = Guid.NewGuid();
-       try
-       {
+    {
+        booking.Id = Guid.NewGuid();
+
+        try
+        {
             var response = await _capacityClient.ReserveAsync(
                 new ReservationRequest
                 {
@@ -59,19 +59,22 @@ public class BookingsController : ControllerBase
 
             _repository.Add(booking);
 
+            await WebSocketHandler.NotifyResourceAsync(
+                booking.ResourceId,
+                booking.Id.ToString(),
+                "created",
+                response.RemainingCapacity);
+
             return CreatedAtAction(
                 nameof(GetById),
                 new { id = booking.Id },
-                booking
-           );
+                booking);
         }
         catch (RpcException)
         {
             return StatusCode(503, "Ticket Capacity Service is unavailable.");
         }
-   }
-
-
+    }
 
     [HttpPut("{id}")]
     public async Task<IActionResult> Update(Guid id, Booking updatedBooking)
@@ -85,7 +88,7 @@ public class BookingsController : ControllerBase
             return BadRequest("Changing ResourceId is not supported.");
 
         try
-       {
+        {
             var response = await _capacityClient.AdjustAsync(
                 new AdjustRequest
                 {
@@ -97,24 +100,25 @@ public class BookingsController : ControllerBase
                 return BadRequest(response.Message);
 
             existing.Seats = updatedBooking.Seats;
-                _repository.Update(existing);
+            _repository.Update(existing);
+
+            await WebSocketHandler.NotifyResourceAsync(
+                existing.ResourceId,
+                id.ToString(),
+                "updated",
+                response.RemainingCapacity);
 
             return Ok(existing);
         }
         catch (RpcException)
         {
             return StatusCode(503, "Ticket Capacity Service is unavailable.");
-       }
+        }
     }
-
-
-
-
-
 
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(Guid id)
-   {
+    {
         var booking = _repository.GetById(id);
 
         if (booking is null)
@@ -125,13 +129,19 @@ public class BookingsController : ControllerBase
             var response = await _capacityClient.ReleaseAsync(
                 new ReleaseRequest
                 {
-                   TransactionId = id.ToString()
+                    TransactionId = id.ToString()
                 });
 
             if (!response.Success)
                 return BadRequest(response.Message);
 
             _repository.Delete(id);
+
+            await WebSocketHandler.NotifyResourceAsync(
+                booking.ResourceId,
+                id.ToString(),
+                "cancelled",
+                response.RemainingCapacity);
 
             return NoContent();
         }
@@ -140,10 +150,4 @@ public class BookingsController : ControllerBase
             return StatusCode(503, "Ticket Capacity Service is unavailable.");
         }
     }
-
-   
-
 }
-
-
-
