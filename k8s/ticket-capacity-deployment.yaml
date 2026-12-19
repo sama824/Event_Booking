@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ticket-capacity-deployment
+  namespace: scm-147
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ticket-capacity
+  template:
+    metadata:
+      labels:
+        app: ticket-capacity
+    spec:
+      containers:
+        - name: ticket-capacity
+          image: ticket-capacity-service:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5212

@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: booking-deployment
+  namespace: scm-147
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: booking
+  template:
+    metadata:
+      labels:
+        app: booking
+    spec:
+      containers:
+        - name: booking
+          image: booking-service:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5231
+          env:
+            - name: TicketCapacityService__Url
+              value: "http://ticket-capacity-service:5212"
+            - name: BOOKING_DEPLOYMENT_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: booking-demo-secret
+                  key: deployment-token
